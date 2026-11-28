@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPELLING BEE – Unscramble the Word</title>
+<style>
+:root{--honey:#F5B820;--deep:#D98E04;--ink:#1B1608;--cream:#FFF6DC;--white:#fff;--ok:#2E9B4F;--bad:#D6453D}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background-color:var(--cream);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34zM28 100L0 84V66m56 0v18L28 100' fill='none' stroke='%23F5B820' stroke-opacity='.28' stroke-width='2'/%3E%3C/svg%3E");
+padding:16px;overflow-x:hidden}
+.bee{position:fixed;font-size:28px;pointer-events:none;z-index:0;animation:fly 18s linear infinite}
+.bee:nth-of-type(2){top:62%;font-size:22px;animation-duration:26s;animation-delay:-9s}
+@keyframes fly{0%{left:-6%;transform:translateY(0) scaleX(1)}25%{transform:translateY(-40px)}50%{transform:translateY(20px)}75%{transform:translateY(-30px)}100%{left:104%;transform:translateY(0)}}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto}
+.card{background:rgba(255,255,255,.92);border:3px solid var(--ink);border-radius:24px;padding:clamp(16px,4vw,34px);box-shadow:0 8px 0 var(--honey),0 18px 30px rgba(0,0,0,.15);text-align:center}
+h1{margin:6px 0;font-size:clamp(28px,6vw,52px);letter-spacing:1px;line-height:1.1;text-transform:uppercase}
+h1 span{display:block;color:var(--deep);font-size:.55em;letter-spacing:2px}
+.hidden{display:none!important}
+.logo{width:110px;height:122px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:52px;background:var(--ink);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);animation:bob 3s ease-in-out infinite;position:relative}
+.logo::before{content:"";position:absolute;inset:5px;background:linear-gradient(160deg,#FFD65A,var(--honey));clip-path:inherit}
+.logo i{position:relative;font-style:normal}
+@keyframes bob{50%{transform:translateY(-8px)}}
+p.lead{font-size:clamp(16px,2.5vw,20px);margin:10px 0 18px}
+input[type=text]{font:inherit;font-size:22px;padding:12px 18px;border:3px solid var(--ink);border-radius:14px;width:min(100%,360px);text-align:center;background:var(--cream)}
+input:focus{outline:4px solid rgba(245,184,32,.6)}
+button.btn{font:inherit;font-weight:700;font-size:clamp(16px,2.4vw,20px);padding:12px 22px;margin:5px;border:3px solid var(--ink);border-radius:14px;background:var(--honey);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+button.btn:hover{transform:translateY(-2px)}
+button.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button.btn.dark{background:var(--ink);color:var(--honey)}
+button.btn.light{background:var(--white)}
+button.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.err{color:var(--bad);min-height:24px;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:clamp(15px,2.4vw,20px)}
+.chip{background:var(--ink);color:var(--honey);border-radius:999px;padding:6px 16px}
+.chip.lvl{background:var(--honey);color:var(--ink);border:2px solid var(--ink)}
+.bar{height:18px;background:var(--cream);border:3px solid var(--ink);border-radius:99px;margin:14px 0;overflow:hidden}
+.bar div{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--honey) 0 12px,var(--deep) 12px 24px);transition:width .5s}
+.clue{background:var(--cream);border-left:8px solid var(--honey);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:clamp(17px,2.8vw,22px);text-align:left}
+.clue b{color:var(--deep)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:14px 0;min-height:76px}
+.hex{--s:clamp(46px,10.5vw,72px);width:var(--s);height:calc(var(--s)*1.12);position:relative;display:flex;align-items:center;justify-content:center;border:0;padding:0;font:inherit;font-weight:800;font-size:calc(var(--s)*.46);color:var(--ink);background:var(--ink);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);cursor:pointer;transition:transform .15s}
+.hex::before{content:"";position:absolute;inset:3px;clip-path:inherit;background:linear-gradient(160deg,#FFE08A,var(--honey))}
+.hex span{position:relative;text-transform:uppercase}
+.hex:hover{transform:scale(1.1) rotate(-3deg)}
+.slot{background:var(--deep);cursor:default}
+.slot::before{background:rgba(255,246,220,.9)}
+.slot.full{cursor:pointer}
+.slot.full::before{background:linear-gradient(160deg,#FFF,#FFE9A8)}
+.slot.over{transform:scale(1.12)}
+.slot.locked::before{background:linear-gradient(160deg,#FFD65A,var(--deep))}
+.slot.ok::before{background:linear-gradient(160deg,#9BE8B0,var(--ok))}
+.slot.no::before{background:linear-gradient(160deg,#FFB3AD,var(--bad))}
+.row.shake{animation:shake .45s}
+.row.pop .hex{animation:pop .5s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes pop{50%{transform:scale(1.25)}}
+.msg{min-height:34px;font-size:clamp(18px,3vw,26px);font-weight:800;margin:6px 0}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+.msg small{display:block;font-size:.7em;color:var(--ink);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--cream);border:3px solid var(--ink);border-radius:16px;padding:10px}
+.stat b{display:block;font-size:clamp(22px,4vw,32px)}
+.badge{width:190px;height:212px;margin:10px auto;background:var(--ink);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);position:relative;display:flex;align-items:center;justify-content:center;animation:bob 3s ease-in-out infinite}
+.badge::before{content:"";position:absolute;inset:7px;clip-path:inherit;background:radial-gradient(circle,#FFE590,var(--honey) 60%,var(--deep))}
+.badge div{position:relative;font-weight:800;font-size:19px;line-height:1.2;padding:0 20px}
+.badge em{display:block;font-style:normal;font-size:54px}
+.note{font-size:15px;opacity:.75;margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bee">🐝</div><div class="bee">🐝</div>
+<div class="wrap">
+
+<section class="card" id="welcome">
+  <div class="logo"><i>🐝</i></div>
+  <h1>Spelling Bee<span>Unscramble the Word</span></h1>
+  <p class="lead">Tap or drag the honeycomb letters into the right order.<br>20 words. They get trickier as you go. Keep buzzing!</p>
+  <input type="text" id="name" maxlength="24" placeholder="Enter your name" autocomplete="off">
+  <div class="err" id="nameErr"></div>
+  <button class="btn" id="startBtn">Start Playing ⬡</button>
+</section>
+
+<section class="card hidden" id="game">
+  <div class="top">
+    <span class="chip" id="wordNo">Word 1 of 20</span>
+    <span class="chip lvl" id="lvl">Easy</span>
+    <span class="chip" id="score">Score: 0</span>
+  </div>
+  <div class="bar"><div id="bar"></div></div>
+  <div class="clue"><b>Clue:</b> <span id="clue"></span></div>
+  <div class="row" id="answer" aria-label="Answer slots"></div>
+  <div class="row" id="pool" aria-label="Letter tiles"></div>
+  <div class="msg" id="msg"></div>
+  <div>
+    <button class="btn dark" id="checkBtn">Check Answer</button>
+    <button class="btn light" id="clearBtn">Clear</button>
+    <button class="btn light" id="hintBtn">💡 Hint</button>
+    <button class="btn" id="nextBtn">Next Word ➜</button>
+  </div>
+  <div class="note">Correct first try, no hint = 100 pts. Otherwise = 50 pts. Wrong answers never cost points.</div>
+</section>
+
+<section class="card hidden" id="results">
+  <h1>Game Complete!</h1>
+  <div class="badge"><div><em id="bEmoji">🏆</em><span id="bTitle"></span></div></div>
+  <h2 id="rName" style="margin:6px 0"></h2>
+  <p class="lead" id="rMsg"></p>
+  <div class="stats">
+    <div class="stat">Total score<b id="rScore"></b></div>
+    <div class="stat">Words completed<b id="rCorrect"></b></div>
+    <div class="stat">Hints used<b id="rHints"></b></div>
+    <div class="stat">Of max score<b id="rPct"></b></div>
+  </div>
+  <button class="btn" id="againBtn">Play Again 🐝</button>
+</section>
+
+</div>
+<script>
+(function(){
+var WORDS=[
+["apple","A round fruit that can be red, green, or yellow.","Easy"],
+["house","A building where people live.","Easy"],
+["music","Sounds arranged to be pleasant, like songs.","Easy"],
+["school","A place where students go to learn.","Easy"],
+["friend","A person you like and enjoy spending time with.","Easy"],
+["pencil","You write or draw with it, and you can erase the marks.","Easy"],
+["family","Parents, children, and relatives who belong together.","Easy"],
+["breakfast","The first meal of the day.","Intermediate"],
+["chocolate","A sweet brown food made from cocoa.","Intermediate"],
+["umbrella","You hold it over your head to stay dry in the rain.","Intermediate"],
+["elephant","A huge gray animal with a long trunk.","Intermediate"],
+["beautiful","Very pleasing to look at.","Intermediate"],
+["tomorrow","The day after today.","Intermediate"],
+["birthday","The day each year when you celebrate being born.","Intermediate"],
+["restaurant","A place where you pay to eat a meal that is prepared for you.","Challenging"],
+["knowledge","Facts and understanding that you have learned.","Challenging"],
+["necessary","Something you must have or do; it is needed.","Challenging"],
+["environment","The natural world around us: air, water, land, and living things.","Challenging"],
+["opportunity","A chance to do something good or useful.","Challenging"],
+["pronunciation","The way a word is said out loud.","Challenging"]
+];
+var GOOD=["Amazing work!","Excellent spelling!","Bee-lieve in yourself!","You are a Spelling Star!","Keep buzzing!","Sweet as honey!"];
+var BAD=["Almost there! Try again!","Keep buzzing! Try again!","Bee-lieve in yourself! Try again!"];
+var $=function(i){return document.getElementById(i)};
+var S={};
+
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function show(id){["welcome","game","results"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)})}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+function start(){
+  var n=$("name").value.trim();
+  if(!n){$("nameErr").textContent="Please enter your name to begin.";$("name").focus();return}
+  $("nameErr").textContent="";
+  S={name:n,idx:0,score:0,correct:0,hints:0};
+  show("game");loadWord();
+}
+
+function loadWord(){
+  var w=WORDS[S.idx][0],letters=w.split(""),s;
+  var tries=0;
+  do{s=shuffle(letters.slice());tries++}while(s.join("")===w&&tries<200);
+  S.tiles=s.map(function(c,i){return{id:i,ch:c}});
+  S.ans=new Array(w.length).fill(null);
+  S.locked=false;S.wrong=0;S.hinted=false;S.done=false;
+  $("clue").textContent=WORDS[S.idx][1];
+  $("lvl").textContent=WORDS[S.idx][2];
+  setMsg("","");
+  render();updateTop();
+}
+
+function updateTop(){
+  $("wordNo").textContent="Word "+(S.idx+1)+" of 20";
+  $("score").textContent="Score: "+S.score;
+  $("bar").style.width=((S.idx+(S.done?1:0))/20*100)+"%";
+  $("nextBtn").textContent=S.idx===19?"See Results ➜":"Next Word ➜";
+  $("checkBtn").disabled=S.done;$("hintBtn").disabled=S.done;$("clearBtn").disabled=S.done;
+}
+
+function setMsg(t,c,sub){
+  var m=$("msg");m.className="msg "+(c||"");m.textContent=t;
+  if(sub){var s=document.createElement("small");s.textContent=sub;m.appendChild(s)}
+}
+
+function tileById(id){return S.tiles[id]}
+function usedIds(){return S.ans.filter(function(x){return x!==null})}
+
+function hexEl(txt,cls){
+  var b=document.createElement("button");b.type="button";b.className="hex "+(cls||"");
+  var s=document.createElement("span");s.textContent=txt;b.appendChild(s);return b;
+}
+
+function render(state){
+  var ans=$("answer"),pool=$("pool");ans.innerHTML="";pool.innerHTML="";
+  S.ans.forEach(function(id,i){
+    var e;
+    if(id===null){e=hexEl("","slot")}
+    else{
+      e=hexEl(tileById(id).ch,"slot full"+(i===0&&S.locked?" locked":"")+(state?" "+state:""));
+      if(!S.done&&!(i===0&&S.locked)){
+        e.draggable=true;
+        e.addEventListener("dragstart",function(ev){ev.dataTransfer.setData("text/plain","s:"+i)});
+        e.addEventListener("click",function(){S.ans[i]=null;setMsg("","");render()});
+      }
+    }
+    e.setAttribute("aria-label","Slot "+(i+1));
+    e.addEventListener("dragover",function(ev){ev.preventDefault();e.classList.add("over")});
+    e.addEventListener("dragleave",function(){e.classList.remove("over")});
+    e.addEventListener("drop",function(ev){ev.preventDefault();dropOn(i,ev.dataTransfer.getData("text/plain"))});
+    ans.appendChild(e);
+  });
+  var used=usedIds();
+  S.tiles.forEach(function(t){
+    if(used.indexOf(t.id)>-1)return;
+    var e=hexEl(t.ch,"");
+    e.draggable=true;
+    e.addEventListener("dragstart",function(ev){ev.dataTransfer.setData("text/plain","p:"+t.id)});
+    e.addEventListener("click",function(){
+      if(S.done)return;
+      var k=S.ans.indexOf(null);
+      if(k>-1){S.ans[k]=t.id;setMsg("","");render()}
+    });
+    pool.appendChild(e);
+  });
+}
+
+function dropOn(i,data){
+  if(S.done||!data)return;
+  var p=data.split(":"),kind=p[0],v=parseInt(p[1],10);
+  if(i===0&&S.locked)return;
+  if(kind==="p"){S.ans[i]=v}
+  else if(kind==="s"){
+    if(v===i||(v===0&&S.locked))return;
+    var tmp=S.ans[i];S.ans[i]=S.ans[v];S.ans[v]=tmp;
+  }
+  setMsg("","");render();
+}
+$("pool").addEventListener("dragover",function(e){e.preventDefault()});
+$("pool").addEventListener("drop",function(e){
+  e.preventDefault();if(S.done)return;
+  var d=(e.dataTransfer.getData("text/plain")||"").split(":");
+  if(d[0]==="s"){var i=parseInt(d[1],10);if(!(i===0&&S.locked)){S.ans[i]=null;render()}}
+});
+
+function check(){
+  if(S.done)return;
+  if(S.ans.indexOf(null)>-1){setMsg("Fill every hexagon first!","no");return}
+  var guess=S.ans.map(function(id){return tileById(id).ch}).join("");
+  var row=$("answer");
+  if(guess===WORDS[S.idx][0]){
+    S.done=true;
+    var pts=(S.wrong===0&&!S.hinted)?100:50;
+    S.score+=pts;S.correct++;
+    render("ok");
+    row.classList.remove("shake");row.classList.add("pop");
+    setMsg(pick(GOOD)+" +"+pts+" points","ok","Great job! Now spell the word out loud!");
+    updateTop();
+  }else{
+    S.wrong++;
+    render("no");
+    row.classList.remove("pop","shake");void row.offsetWidth;row.classList.add("shake");
+    setMsg(pick(BAD),"no");
+    setTimeout(function(){if(!S.done)render()},900);
+  }
+}
+
+function clearAns(){
+  if(S.done)return;
+  S.ans=S.ans.map(function(id,i){return(i===0&&S.locked)?id:null});
+  setMsg("","");render();
+}
+
+function hint(){
+  if(S.done)return;
+  if(S.locked){setMsg("The first letter is already revealed: "+WORDS[S.idx][0][0].toUpperCase(),"");return}
+  if(!S.hinted){S.hinted=true;S.hints++}
+  var first=WORDS[S.idx][0][0],cand=null;
+  if(S.ans[0]!==null&&tileById(S.ans[0]).ch===first)cand=S.ans[0];
+  else for(var k=0;k<S.tiles.length;k++){
+    var t=S.tiles[k];
+    if(t.ch===first&&!(S.ans[0]===t.id)){cand=t.id;if(S.ans.indexOf(t.id)===-1)break}
+  }
+  var pos=S.ans.indexOf(cand);
+  if(pos>-1)S.ans[pos]=null;
+  S.ans[0]=cand;S.locked=true;
+  setMsg("Hint: the word starts with “"+first.toUpperCase()+"”","");
+  render();
+}
+
+function next(){
+  if(S.idx===19){finish();return}
+  S.idx++;loadWord();
+}
+
+function finish(){
+  var max=2000,pct=Math.round(S.score/max*100);
+  var title,emoji,msg;
+  if(pct>=90){title="Queen Bee";emoji="👑";msg="Outstanding, "+S.name+"! You are a Spelling Star!"}
+  else if(pct>=70){title="Worker Bee";emoji="🏅";msg="Excellent spelling, "+S.name+"! Your hard work really shows."}
+  else if(pct>=50){title="Busy Bee";emoji="🍯";msg="Great effort, "+S.name+"! Keep buzzing and you will get even better."}
+  else{title="Rising Bee";emoji="🐝";msg="Nice try, "+S.name+"! Bee-lieve in yourself and play again."}
+  $("bTitle").textContent=title;$("bEmoji").textContent=emoji;
+  $("rName").textContent=S.name;$("rMsg").textContent=msg;
+  $("rScore").textContent=S.score+" / "+max;
+  $("rCorrect").textContent=S.correct+" / 20";
+  $("rHints").textContent=S.hints;
+  $("rPct").textContent=pct+"%";
+  show("results");
+}
+
+$("startBtn").onclick=start;
+$("name").addEventListener("keydown",function(e){if(e.key==="Enter")start()});
+$("checkBtn").onclick=check;
+$("clearBtn").onclick=clearAns;
+$("hintBtn").onclick=hint;
+$("nextBtn").onclick=next;
+$("againBtn").onclick=function(){show("welcome");$("name").focus()};
+})();
+</script>
+</body>
+</html>
