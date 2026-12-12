@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Most Amazing Vacation – Listening Activity</title>
+<style>
+:root{
+  --sand:#f6efe0; --sand2:#efe5cf; --ink:#23423d; --muted:#5d7571;
+  --sea:#3f8fb5; --sea-d:#2c6f90; --moss:#5f9b7a; --moss-l:#dcefe4;
+  --card:#fffdf7; --line:#e1d6bc; --ok:#2e8b57; --okbg:#dff3e6; --bad:#c0392b; --badbg:#fbe3df;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);line-height:1.5;
+  background:linear-gradient(180deg,#dcecf0 0,#f6efe0 260px,#f6efe0 100%) fixed}
+header{position:relative;text-align:center;padding:42px 20px 70px;overflow:hidden}
+header svg{position:absolute;left:0;bottom:0;width:100%;height:80px}
+header h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.15}
+header p.sub{margin:8px 0 0;color:var(--muted);font-size:1.05rem}
+main{max-width:780px;margin:0 auto;padding:0 16px 60px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:18px;box-shadow:0 4px 14px rgba(35,66,61,.07)}
+.instr{border-left:6px solid var(--moss)}
+.instr h2{margin:0 0 6px;font-size:1.1rem;color:var(--sea-d)}
+.instr p{margin:0}
+label.nm{display:block;font-weight:700;margin-bottom:6px}
+label.nm span{color:var(--bad)}
+input[type=text]{width:100%;padding:12px 14px;font-size:1.05rem;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-family:inherit}
+input[type=text]:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 3px rgba(63,143,181,.2)}
+.prog{position:sticky;top:0;z-index:5;background:rgba(246,239,224,.95);backdrop-filter:blur(6px);padding:10px 4px;margin-bottom:14px}
+.prog .row{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem;margin-bottom:6px}
+.bar{height:12px;background:var(--sand2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--moss),var(--sea));border-radius:99px;transition:width .3s}
+.q{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:14px;transition:border-color .2s}
+.q.ok{border-color:var(--ok)} .q.no{border-color:var(--bad)} .q.miss{border-color:var(--bad);box-shadow:0 0 0 3px rgba(192,57,43,.15)}
+.q h3{margin:0 0 12px;font-size:1.05rem;display:flex;gap:10px;align-items:flex-start}
+.n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-size:.95rem}
+.opt{display:flex;align-items:center;gap:10px;padding:11px 14px;margin-top:8px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;transition:background .15s,border-color .15s}
+.opt:hover{background:var(--moss-l)}
+.opt input{accent-color:var(--sea-d);width:18px;height:18px;flex:none}
+.opt.sel{border-color:var(--sea);background:#e7f2f8}
+.opt.right{border-color:var(--ok);background:var(--okbg);font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.locked .opt{cursor:default}
+.fb{margin:10px 0 0;font-size:.95rem;font-weight:700;color:var(--bad)}
+.fb.g{color:var(--ok)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+button{font:inherit;font-weight:700;font-size:1.05rem;padding:14px 30px;border:0;border-radius:99px;cursor:pointer;transition:transform .12s,background .15s}
+button:focus-visible,.opt:focus-within{outline:3px solid var(--sea);outline-offset:2px}
+.primary{background:var(--sea-d);color:#fff}.primary:hover{background:var(--sea);transform:translateY(-1px)}
+.second{background:var(--moss);color:#fff}.second:hover{background:#4f8a69;transform:translateY(-1px)}
+.msg{text-align:center;color:var(--bad);font-weight:700;min-height:1.4em;margin-top:12px}
+#result{display:none;text-align:center;border:2px solid var(--moss);background:linear-gradient(180deg,#fffdf7,var(--moss-l))}
+#result .pct{font-family:Georgia,serif;font-size:3rem;color:var(--sea-d);margin:0}
+#result p{margin:6px 0}
+@media(max-width:520px){.box,.q{padding:16px}button{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Most Amazing Vacation</h1>
+  <p class="sub">Listening Activity</p>
+  <svg viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 80V52l120-34 110 30 140-40 150 46 130-30 160 38 140-44 150 40 100-24v66z" fill="#c9dfd3" opacity=".7"/>
+    <path d="M0 80V64l160-26 120 24 170-30 140 28 190-24 150 26 140-20 130 22v36z" fill="#a8cdb9" opacity=".8"/>
+    <path d="M0 80V72l200-16 220 14 240-14 260 14 280-12v22z" fill="#f6efe0"/>
+  </svg>
+</header>
+
+<main>
+  <section class="box instr">
+    <h2>Instructions</h2>
+    <p>Listen carefully to the audio played by your teacher. Choose the correct answer for each question based on what you hear. Pay special attention to superlative adjectives.</p>
+  </section>
+
+  <section class="box">
+    <label class="nm" for="name">Full name <span>*</span></label>
+    <input type="text" id="name" autocomplete="name" placeholder="Type your full name" required>
+  </section>
+
+  <div class="prog" aria-live="polite">
+    <div class="row"><span>Progress</span><span id="pt">0 / 15 answered</span></div>
+    <div class="bar"><i id="pb"></i></div>
+  </div>
+
+  <div id="quiz"></div>
+  <div class="msg" id="msg" role="alert"></div>
+  <div class="btns"><button class="primary" id="check">Check My Answers</button></div>
+
+  <section class="box" id="result" tabindex="-1" style="margin-top:22px">
+    <p class="pct" id="rp"></p>
+    <p id="rt" style="font-size:1.15rem;font-weight:700"></p>
+    <p style="color:var(--muted)">Scroll up to review your answers.</p>
+    <div class="btns"><button class="second" id="again">Try Again</button></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var Q=[
+    ["What was the largest place the family visited on their first day?",["The museum","The park","The market"]],
+    ["What did the younger sister consider the most peaceful place in the world?",["The park","The restaurant","The museum"]],
+    ["What did the family climb the next morning?",["The smallest mountain","The highest mountain","The most dangerous mountain"]],
+    ["What was the most difficult activity of the vacation?",["Walking around the lake","Visiting the market","Climbing the mountain"]],
+    ["Where did the family enjoy the most spectacular view?",["At the restaurant","At the top of the mountain","At the museum"]],
+    ["Who took some of the best pictures of the trip?",["The mother","The younger sister","The father"]],
+    ["What was the oldest building in Green Valley?",["A hotel","A restaurant","A museum"]],
+    ["What was the quietest place the family visited?",["The museum","The market","The restaurant"]],
+    ["Where did the family have lunch?",["At the cheapest restaurant","At the smallest restaurant","At the most popular restaurant"]],
+    ["Who ordered the most expensive dish?",["The brother","The father","The mother"]],
+    ["What was the biggest and most delicious food the narrator had eaten?",["A pizza","A hamburger","A sandwich"]],
+    ["What did the brother consider the worst meal of the trip?",["The hamburger","The salad","The vegetable soup"]],
+    ["What was the busiest place the family visited on their last day?",["The park","The museum","The market"]],
+    ["What was the cheapest souvenir?",["A postcard","A colorful bracelet","A handmade decoration"]],
+    ["How did the narrator describe the vacation?",["The longest and most expensive vacation","The shortest but most memorable vacation","The longest but most boring vacation"]]
+  ];
+  var K="101212202102201"; // answer key: index of correct option per question (edit here)
+  var quiz=document.getElementById("quiz"),locked=false;
+
+  Q.forEach(function(q,i){
+    var d=document.createElement("div");d.className="q";d.id="q"+i;
+    var h='<h3><span class="n">'+(i+1)+'</span><span>'+q[0]+'</span></h3><div role="radiogroup">';
+    q[1].forEach(function(o,j){h+='<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+o+'</span></label>';});
+    d.innerHTML=h+'</div><p class="fb" hidden></p>';
+    quiz.appendChild(d);
+  });
+
+  function answered(){return Q.filter(function(_,i){return document.querySelector('input[name="q'+i+'"]:checked');}).length;}
+  function upd(){
+    var a=answered();
+    document.getElementById("pt").textContent=a+" / 15 answered";
+    document.getElementById("pb").style.width=(a/15*100)+"%";
+    document.querySelectorAll(".opt").forEach(function(l){l.classList.toggle("sel",!locked&&l.firstChild.checked);});
+  }
+  quiz.addEventListener("change",function(){document.getElementById("msg").textContent="";upd();});
+
+  document.getElementById("check").onclick=function(){
+    if(locked)return;
+    var nm=document.getElementById("name"),msg=document.getElementById("msg"),name=nm.value.trim();
+    document.querySelectorAll(".q").forEach(function(q){q.classList.remove("miss");});
+    if(!name){msg.textContent="Please enter your full name before checking your answers.";nm.focus();return;}
+    var first=null;
+    Q.forEach(function(_,i){if(!document.querySelector('input[name="q'+i+'"]:checked')){var e=document.getElementById("q"+i);e.classList.add("miss");if(!first)first=e;}});
+    if(first){msg.textContent="Please answer all 15 questions. You have answered "+answered()+".";first.scrollIntoView({behavior:"smooth",block:"center"});return;}
+    msg.textContent="";locked=true;var score=0;
+    Q.forEach(function(q,i){
+      var box=document.getElementById("q"+i),c=+K[i],sel=+document.querySelector('input[name="q'+i+'"]:checked').value;
+      var opts=box.querySelectorAll(".opt"),fb=box.querySelector(".fb");
+      box.classList.add("locked");
+      opts.forEach(function(o){o.firstChild.disabled=true;o.classList.remove("sel");});
+      fb.hidden=false;
+      if(sel===c){score++;box.classList.add("ok");opts[c].classList.add("right");fb.className="fb g";fb.textContent="Correct!";}
+      else{box.classList.add("no");opts[sel].classList.add("wrong");opts[c].classList.add("right");fb.className="fb";fb.textContent="Correct answer: "+q[1][c];}
+    });
+    var pct=Math.round(score/15*100),lead=pct>=80?"Great job":pct>=60?"Good effort":"Keep practicing";
+    document.getElementById("rp").textContent=pct+"%";
+    document.getElementById("rt").textContent=lead+", "+name+"! You answered "+score+" out of 15 questions correctly. Your final score is "+pct+"%.";
+    nm.disabled=true;
+    var r=document.getElementById("result");r.style.display="block";r.scrollIntoView({behavior:"smooth",block:"center"});
+  };
+
+  document.getElementById("again").onclick=function(){
+    locked=false;
+    document.querySelectorAll(".q").forEach(function(q){q.className="q";q.querySelector(".fb").hidden=true;});
+    document.querySelectorAll(".opt").forEach(function(o){o.className="opt";o.firstChild.checked=false;o.firstChild.disabled=false;});
+    var nm=document.getElementById("name");nm.disabled=false;nm.value="";
+    document.getElementById("result").style.display="none";
+    document.getElementById("msg").textContent="";
+    upd();window.scrollTo({top:0,behavior:"smooth"});
+  };
+})();
+</script>
+</body>
+</html>
